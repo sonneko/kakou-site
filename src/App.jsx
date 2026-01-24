@@ -18,7 +18,7 @@ function App() {
         background: 'var(--color-text-primary)',
         color: 'white'
       }}>
-        <h1>©Team Aoristos&科学の甲子園2026大阪府代表</h1>
+        <h4>©科学の甲子園2026大阪府代表</h4>
         <p>All rights reserved.</p>
       </footer>
     </div>
