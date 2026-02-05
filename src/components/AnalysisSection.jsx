@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { SiritoriSection } from './SiritoriSection';
 
 // --- Assets / Icons (Geometric & Scientific) ---
 const Icons = {
@@ -222,16 +223,7 @@ const AnalysisSection = () => {
                 alignItems: 'center',
                 gap: '4rem'
             }}>
-                <h2 style={{ fontSize: '2rem', color: '#2C5282', textAlign: 'center', fontWeight: 'bold', marginBottom: '-2rem' }}>
-                    応援 & 運試しゾーン
-                </h2>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'center', maxWidth: '1200px', width: '100%' }}>
-                    {/* Playful Support Button */}
-                    <PlayfulSupportSection />
-
-                    {/* Scientific Omikuji */}
-                    <ScienceOmikuji />
-                </div>
+               <SiritoriSection />
             </div>
         </div>
     );
@@ -474,178 +466,6 @@ const TechniqueCard = ({ data, index, setActive, isActive, isMobile }) => {
                     {data.content}
                 </div>
             </motion.div>
-        </div>
-    );
-};
-
-// --- Playful Support Section ---
-const PlayfulSupportSection = () => {
-    const [count, setCount] = useState(0);
-    const [particles, setParticles] = useState([]);
-
-    const handleCheer = (e) => {
-        setCount(c => c + 1);
-
-        // Add particle
-        const rect = e.target.getBoundingClientRect();
-        const id = Date.now();
-        const newParticle = {
-            id,
-            x: e.clientX - rect.left + (Math.random() * 40 - 20),
-            y: e.clientY - rect.top,
-            emoji: ['🔬', '🧬', '⚛️', '🧪', '🔥', '🌸'][Math.floor(Math.random() * 6)]
-        };
-        setParticles(prev => [...prev, newParticle]);
-
-        setTimeout(() => {
-            setParticles(prev => prev.filter(p => p.id !== id));
-        }, 1000);
-    };
-
-    return (
-        <div style={{
-            flex: 1,
-            minWidth: '300px',
-            padding: '2rem',
-            textAlign: 'center',
-            background: 'white',
-            borderRadius: '24px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
-        }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: '#2D3748' }}>
-                1. 応援ボタン
-            </h3>
-            <p style={{ marginBottom: '2rem', color: '#718096', fontSize: '0.9rem' }}>
-                科学のパワーを送ろう
-            </p>
-
-            <motion.button
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-                onClick={handleCheer}
-                style={{
-                    background: 'linear-gradient(45deg, #319795, #3182CE)',
-                    color: 'white',
-                    border: 'none',
-                    padding: '1rem 3rem',
-                    fontSize: '1.2rem',
-                    fontWeight: 'bold',
-                    borderRadius: '50px',
-                    cursor: 'pointer',
-                    position: 'relative'
-                }}
-            >
-                応援する！ ({count})
-                <AnimatePresence>
-                    {particles.map(p => (
-                        <motion.span
-                            key={p.id}
-                            initial={{ opacity: 1, y: 0, x: 0 }}
-                            animate={{ opacity: 0, y: -100, x: Math.random() * 100 - 50 }}
-                            exit={{ opacity: 0 }}
-                            style={{ position: 'absolute', top: '50%', left: '50%', fontSize: '1.5rem', pointerEvents: 'none' }}
-                        >
-                            {p.emoji}
-                        </motion.span>
-                    ))}
-                </AnimatePresence>
-            </motion.button>
-        </div>
-    );
-};
-
-// --- New: Scientific Omikuji ---
-const ScienceOmikuji = () => {
-    const [result, setResult] = useState(null);
-    const [isShaking, setIsShaking] = useState(false);
-
-    const fortunes = [
-        { rank: "大吉 (Eureka!)", desc: "実験は大成功！すごい発見があるかも。", color: "#E53E3E" },
-        { rank: "中吉 (Proven)", desc: "仮説通りの結果が出るでしょう。", color: "#DD6B20" },
-        { rank: "小吉 (Data Get)", desc: "地道なデータ収集が実を結びます。", color: "#319795" },
-        { rank: "吉 (Safety First)", desc: "安全第一で進めれば問題なし。", color: "#3182CE" },
-        { rank: "再実験 (Retry)", desc: "失敗は成功の母。もう一度トライ！", color: "#805AD5" }
-    ];
-
-    const drawFortune = () => {
-        if (isShaking) return;
-        setIsShaking(true);
-        setResult(null);
-
-        setTimeout(() => {
-            const random = fortunes[Math.floor(Math.random() * fortunes.length)];
-            setResult(random);
-            setIsShaking(false);
-        }, 1500);
-    };
-
-    return (
-        <div style={{
-            flex: 1,
-            minWidth: '300px',
-            padding: '2rem',
-            textAlign: 'center',
-            background: 'white',
-            borderRadius: '24px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
-        }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: '#2D3748' }}>
-                2. 科学おみくじ
-            </h3>
-            <p style={{ marginBottom: '2rem', color: '#718096', fontSize: '0.9rem' }}>
-                今日の実験運勢を占おう
-            </p>
-
-            <div style={{ minHeight: '150px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                <motion.div
-                    animate={isShaking ? { rotate: [0, -10, 10, -10, 10, 0] } : {}}
-                    transition={{ duration: 0.5, repeat: isShaking ? Infinity : 0 }}
-                    style={{ fontSize: '4rem', marginBottom: '1rem', cursor: 'pointer' }}
-                    onClick={drawFortune}
-                >
-                    🧪
-                </motion.div>
-
-                <AnimatePresence mode='wait'>
-                    {result ? (
-                        <motion.div
-                            key="result"
-                            initial={{ opacity: 0, scale: 0.5 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0 }}
-                            style={{}}
-                        >
-                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: result.color }}>
-                                {result.rank}
-                            </div>
-                            <div style={{ color: '#4A5568', marginTop: '0.5rem' }}>
-                                {result.desc}
-                            </div>
-                        </motion.div>
-                    ) : (
-                        !isShaking && (
-                            <motion.button
-                                key="btn"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                onClick={drawFortune}
-                                style={{
-                                    border: '2px solid #3182CE',
-                                    background: 'transparent',
-                                    color: '#3182CE',
-                                    padding: '0.5rem 2rem',
-                                    borderRadius: '50px',
-                                    fontWeight: 'bold',
-                                    cursor: 'pointer'
-                                }}
-                            >
-                                占う
-                            </motion.button>
-                        )
-                    )}
-                    {isShaking && <div key="shaking">反応中...</div>}
-                </AnimatePresence>
-            </div>
         </div>
     );
 };
