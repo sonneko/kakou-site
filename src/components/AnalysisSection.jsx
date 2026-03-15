@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { SiritoriSection } from './SiritoriSection';
 
 // --- Assets / Icons (Geometric & Scientific) ---
 const Icons = {
@@ -223,7 +222,18 @@ const AnalysisSection = () => {
                 alignItems: 'center',
                 gap: '4rem'
             }}>
-               <SiritoriSection />
+                <h3 style={{
+                        fontSize: '3.5rem',
+                        fontWeight: 'bold',
+                        marginBottom: 'var(--spacing-sm)',
+                        background: 'linear-gradient(45deg, var(--color-text-primary), var(--color-accent-dark-blue))',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        letterSpacing: '0.05em'
+                    }}
+                >
+                    科学の甲子園大阪代表一同<br />優勝目指して頑張ります‼️
+                </h3>
             </div>
         </div>
     );
